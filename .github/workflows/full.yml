@@ -37,3 +37,10 @@ jobs:
           actual=$(dotnet --version)
           echo "The SDK is $actual, and the pin is $PIN."
           test "$actual" = "$PIN"
+
+      - uses: AlonSoft-net/Dev-Workflows/actions/sdk-locks@2424db6a7a1fb937ab4927851a812e453f7ee0cc # dev, ahead of v1.0.0-preview.15
+        with:
+          restore: src/Web
+
+      - name: Build in locked mode
+        run: dotnet build src/Web
