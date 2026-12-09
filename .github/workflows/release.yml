@@ -1,0 +1,24 @@
+name: Release
+
+# The release check on every release tag's push, which names the full workflow.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+# Each action is pinned to the commit of the release named in its comment.
+jobs:
+  release:
+    name: Release
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: AlonSoft-net/Dev-Workflows/actions/release-check@0e7e74ea81637374da4cfc49efb1fbbbf9270a7a # v1.0.0-preview.13
+        with:
+          gate-workflow: full.yml
+          version-command: "'0.0.0'"

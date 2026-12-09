@@ -1,0 +1,26 @@
+name: Full
+
+# The full workflow, on each push to an integration branch.
+on:
+  push:
+    branches: ['integration/**']
+
+permissions:
+  contents: read
+
+# Each action is pinned to the commit of the release named in its comment.
+jobs:
+  gate:
+    name: Gate
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Show the SDK the pin resolves to
+        run: dotnet --version
